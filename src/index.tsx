@@ -166,15 +166,12 @@ const AnimationManagerRouter: FC = () => {
     const [ currentTabRoute, setCurrentTabRoute ] = useState<string>("AnimationBrowser");
     const { repoResults, downloadedAnimations } = useAnimationContext();
 
-    const { TabCount } = findModule((mod) => {
-        if (typeof mod !== 'object') return false;
-      
-        if (mod.TabCount && mod.TabTitle) {
-          return true;
-        }
-      
-        return false;
-    });
+    const tabModule = findModule((mod) => {
+      if (!mod || typeof mod !== 'object') return false;
+      return Boolean(mod.TabCount && mod.TabTitle);
+    }) as { TabCount?: string } | undefined;
+
+    const TabCount = tabModule?.TabCount ?? '';
 
     return (
         <div
